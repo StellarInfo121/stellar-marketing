@@ -574,9 +574,11 @@ def api_run_agent():
 # Main
 # ---------------------------------------------------------------------------
 
+# Initialize DB and scheduler on import (needed for gunicorn/Railway)
+init_db()
+scheduler = setup_scheduler()
+
 if __name__ == "__main__":
-    init_db()
-    scheduler = setup_scheduler()
     print("\n  Stellar Advance Marketing Dashboard")
     print("  ====================================")
     print("  Running at http://localhost:5000\n")
