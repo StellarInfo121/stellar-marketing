@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platforms — Stellar Advance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div id="toast-container" class="toast-container"></div>
+  <button class="mobile-toggle" onclick="toggleSidebar()">&#9776;</button>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="/" class="sidebar-logo">
+          <div class="logo-icon">S</div>
+          <div class="logo-text">
+            <span class="brand">Stellar Advance</span>
+            <span class="tagline">AI Marketing</span>
+          </div>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">Main</div>
+        <a href="/" class="nav-item"><span class="icon">&#9632;</span> Dashboard</a>
+        <a href="/ads" class="nav-item"><span class="icon">&#9733;</span> Ad Campaigns</a>
+        <a href="/leads" class="nav-item"><span class="icon">&#9830;</span> Lead Manager</a>
+        <a href="/scheduler" class="nav-item"><span class="icon">&#9998;</span> Social Scheduler</a>
+        <a href="/platforms" class="nav-item active"><span class="icon">&#9881;</span> Platforms</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="system-status"><span class="status-dot"></span><span>AI System Active</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Platform Connections</h1>
+          <p class="subtitle">Manage advertising and social media platform integrations</p>
+        </div>
+      </div>
+
+      <!-- Instructions -->
+      <div class="card mb-3">
+        <div class="card-body">
+          <div class="recommendation">
+            <strong>Facebook Ads</strong> and <strong>Instagram Ads</strong> are fully integrated and live. Payment methods are on file. The AI launches campaigns immediately on these platforms.
+          </div>
+          <div class="recommendation">
+            For platforms marked as "Coming Soon", click <strong>Connect</strong> and paste your API credential. Once connected, the AI will automatically activate that platform.
+          </div>
+        </div>
+      </div>
+
+      <!-- Platform List -->
+      <div id="platforms-list">
+        <div class="loading-overlay"><span class="spinner"></span> Loading platforms...</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Connect Modal -->
+  <div class="modal-overlay" id="connect-modal">
+    <div class="modal">
+      <h2>Connect <span id="connect-platform-name" style="text-transform:capitalize;"></span></h2>
+      <p class="description">Paste your API credential below to activate this platform.</p>
+      <div class="form-group">
+        <label id="connect-field-label">API Credential</label>
+        <input type="text" id="connect-credential" class="form-control" placeholder="Paste your token or key here...">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="hideConnectModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="connectPlatform()">Connect & Activate</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/main.js"></script>
+  <script>startAutoRefresh(loadPlatformsPage);</script>
+</body>
+</html>

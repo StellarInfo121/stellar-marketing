@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stellar Advance — AI Marketing Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="toast-container" class="toast-container"></div>
+  <button class="mobile-toggle" onclick="toggleSidebar()">&#9776;</button>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="/" class="sidebar-logo">
+          <div class="logo-icon">S</div>
+          <div class="logo-text">
+            <span class="brand">Stellar Advance</span>
+            <span class="tagline">AI Marketing</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">Main</div>
+        <a href="/" class="nav-item active">
+          <span class="icon">&#9632;</span> Dashboard
+        </a>
+        <a href="/ads" class="nav-item">
+          <span class="icon">&#9733;</span> Ad Campaigns
+        </a>
+        <a href="/leads" class="nav-item">
+          <span class="icon">&#9830;</span> Lead Manager
+        </a>
+        <a href="/scheduler" class="nav-item">
+          <span class="icon">&#9998;</span> Social Scheduler
+        </a>
+        <a href="/platforms" class="nav-item">
+          <span class="icon">&#9881;</span> Platforms
+        </a>
+
+        <div class="nav-section">AI Agents</div>
+        <div class="nav-item" onclick="runAgent('ad_creator')" style="cursor:pointer;">
+          <span class="icon">&#10148;</span> Run Ad Creator
+        </div>
+        <div class="nav-item" onclick="runAgent('ad_reviewer')" style="cursor:pointer;">
+          <span class="icon">&#10004;</span> Run Ad Reviewer
+        </div>
+        <div class="nav-item" onclick="runAgent('budget_optimizer')" style="cursor:pointer;">
+          <span class="icon">&#8644;</span> Run Optimizer
+        </div>
+        <div class="nav-item" onclick="runAgent('lead_manager')" style="cursor:pointer;">
+          <span class="icon">&#8635;</span> Sync Leads
+        </div>
+        <div class="nav-item" onclick="runAgent('social_manager')" style="cursor:pointer;">
+          <span class="icon">&#9993;</span> Post Content
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-status">
+          <span class="status-dot"></span>
+          <span>AI System Active</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="subtitle">Real-time marketing performance overview</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="runAgent('ad_creator')">
+            &#10148; Launch Ads
+          </button>
+          <button class="btn btn-secondary" onclick="loadDashboard()">
+            &#8635; Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card accent">
+          <span class="stat-label">Total Spend</span>
+          <span class="stat-value" id="stat-spend">$0.00</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total Leads</span>
+          <span class="stat-value" id="stat-leads">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Cost Per Lead</span>
+          <span class="stat-value" id="stat-cpl">$0.00</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Active Campaigns</span>
+          <span class="stat-value" id="stat-campaigns">0</span>
+        </div>
+      </div>
+
+      <!-- Budget Gauge -->
+      <div class="card mb-3">
+        <div class="card-header">
+          <h2>Monthly Budget</h2>
+          <span class="text-muted" id="budget-pct">0% used</span>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span class="text-muted">Spent</span>
+            <span id="stat-budget-remaining" class="text-accent">$2,000.00 remaining</span>
+          </div>
+          <div class="budget-gauge">
+            <div class="budget-gauge-fill" id="budget-gauge-fill" style="width:0%"></div>
+          </div>
+          <div class="budget-labels">
+            <span>$0</span>
+            <span>$2,000</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts + Platform Status -->
+      <div class="grid-2-1">
+        <div class="card">
+          <div class="card-header">
+            <h2>Spend vs Leads Over Time</h2>
+          </div>
+          <div class="card-body">
+            <div class="chart-container">
+              <canvas id="spend-leads-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Platform Status</h2>
+          </div>
+          <div class="card-body" id="platform-status">
+            <div class="loading-overlay"><span class="spinner"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Best Performers -->
+      <div class="grid-2 mb-3">
+        <div class="card">
+          <div class="card-header"><h2>Best Performing Ad</h2></div>
+          <div class="card-body">
+            <p id="stat-best-ad" class="text-accent" style="font-size:16px;font-weight:600;">—</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Best Platform</h2></div>
+          <div class="card-body">
+            <p id="stat-best-platform" class="text-accent" style="font-size:16px;font-weight:600;text-transform:capitalize;">—</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Campaigns Table -->
+      <div class="card mb-3">
+        <div class="card-header">
+          <h2>Active Campaigns</h2>
+          <a href="/ads" class="btn btn-sm btn-secondary">View All</a>
+        </div>
+        <div class="card-body" style="padding:0;">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Campaign</th>
+                  <th>Platform</th>
+                  <th>Status</th>
+                  <th>Budget</th>
+                  <th>Impressions</th>
+                  <th>Leads</th>
+                  <th>CPL</th>
+                </tr>
+              </thead>
+              <tbody id="active-campaigns-body">
+                <tr><td colspan="7"><div class="loading-overlay"><span class="spinner"></span> Loading...</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Leads + Action Log -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>Recent Leads</h2>
+            <a href="/leads" class="btn btn-sm btn-secondary">View All</a>
+          </div>
+          <div class="card-body" style="padding:0;">
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Business</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-leads-body">
+                  <tr><td colspan="6"><div class="loading-overlay"><span class="spinner"></span></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>AI Action Log</h2>
+          </div>
+          <div class="card-body">
+            <div class="log-feed" id="action-log">
+              <div class="loading-overlay"><span class="spinner"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Recommendations -->
+      <div class="card mt-3">
+        <div class="card-header"><h2>AI Recommendations</h2></div>
+        <div class="card-body">
+          <div class="recommendation">
+            Budget is allocated across Facebook and Instagram. The AI will automatically shift spend toward the platform generating the lowest cost per lead after 24 hours of data collection.
+          </div>
+          <div class="recommendation">
+            Ad variations using urgency, social proof, and pain point angles are being tested. The Ad Reviewer agent will pick winners and pause underperformers automatically.
+          </div>
+          <div class="recommendation">
+            Leads are synced from Facebook Lead Forms every 5 minutes. Each new lead triggers an instant SMS and email alert to the owner.
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/js/main.js"></script>
+  <script>startAutoRefresh(loadDashboard);</script>
+</body>
+</html>

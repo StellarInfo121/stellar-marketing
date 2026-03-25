@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ad Campaigns — Stellar Advance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div id="toast-container" class="toast-container"></div>
+  <button class="mobile-toggle" onclick="toggleSidebar()">&#9776;</button>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="/" class="sidebar-logo">
+          <div class="logo-icon">S</div>
+          <div class="logo-text">
+            <span class="brand">Stellar Advance</span>
+            <span class="tagline">AI Marketing</span>
+          </div>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">Main</div>
+        <a href="/" class="nav-item"><span class="icon">&#9632;</span> Dashboard</a>
+        <a href="/ads" class="nav-item active"><span class="icon">&#9733;</span> Ad Campaigns</a>
+        <a href="/leads" class="nav-item"><span class="icon">&#9830;</span> Lead Manager</a>
+        <a href="/scheduler" class="nav-item"><span class="icon">&#9998;</span> Social Scheduler</a>
+        <a href="/platforms" class="nav-item"><span class="icon">&#9881;</span> Platforms</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="system-status"><span class="status-dot"></span><span>AI System Active</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Ad Campaigns</h1>
+          <p class="subtitle">AI-generated ad variations with automatic optimization</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary" id="btn-launch-ads" onclick="launchNewAds()">
+            &#10148; Launch New Ads
+          </button>
+          <button class="btn btn-secondary" onclick="reviewAds()">
+            &#10004; Review Ads
+          </button>
+        </div>
+      </div>
+
+      <!-- How It Works -->
+      <div class="grid-3 mb-3">
+        <div class="card">
+          <div class="card-body" style="text-align:center;">
+            <div style="font-size:32px;margin-bottom:12px;">&#10148;</div>
+            <h3 style="margin-bottom:8px;font-size:15px;">1. AI Creates Ads</h3>
+            <p class="text-muted" style="font-size:13px;">3 variations per platform using urgency, social proof, and pain point angles</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body" style="text-align:center;">
+            <div style="font-size:32px;margin-bottom:12px;">&#10004;</div>
+            <h3 style="margin-bottom:8px;font-size:15px;">2. AI Reviews Performance</h3>
+            <p class="text-muted" style="font-size:13px;">After 24 hours, scores each ad and picks the winner automatically</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body" style="text-align:center;">
+            <div style="font-size:32px;margin-bottom:12px;">&#8644;</div>
+            <h3 style="margin-bottom:8px;font-size:15px;">3. Budget Optimized</h3>
+            <p class="text-muted" style="font-size:13px;">Losers are paused, budget shifts to winners — all within $2,000/mo</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- All Campaigns Table -->
+      <div class="card">
+        <div class="card-header">
+          <h2>All Campaigns</h2>
+          <button class="btn btn-sm btn-secondary" onclick="loadAdsPage()">&#8635; Refresh</button>
+        </div>
+        <div class="card-body" style="padding:0;">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Campaign</th>
+                  <th>Platform</th>
+                  <th>Status</th>
+                  <th>Daily Budget</th>
+                  <th>Impressions</th>
+                  <th>Clicks</th>
+                  <th>Leads</th>
+                  <th>CPL</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="all-campaigns-body">
+                <tr><td colspan="9"><div class="loading-overlay"><span class="spinner"></span> Loading campaigns...</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/js/main.js"></script>
+  <script>startAutoRefresh(loadAdsPage);</script>
+</body>
+</html>

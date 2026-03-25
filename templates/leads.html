@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lead Manager — Stellar Advance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div id="toast-container" class="toast-container"></div>
+  <button class="mobile-toggle" onclick="toggleSidebar()">&#9776;</button>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="/" class="sidebar-logo">
+          <div class="logo-icon">S</div>
+          <div class="logo-text">
+            <span class="brand">Stellar Advance</span>
+            <span class="tagline">AI Marketing</span>
+          </div>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">Main</div>
+        <a href="/" class="nav-item"><span class="icon">&#9632;</span> Dashboard</a>
+        <a href="/ads" class="nav-item"><span class="icon">&#9733;</span> Ad Campaigns</a>
+        <a href="/leads" class="nav-item active"><span class="icon">&#9830;</span> Lead Manager</a>
+        <a href="/scheduler" class="nav-item"><span class="icon">&#9998;</span> Social Scheduler</a>
+        <a href="/platforms" class="nav-item"><span class="icon">&#9881;</span> Platforms</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="system-status"><span class="status-dot"></span><span>AI System Active</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Lead Manager</h1>
+          <p class="subtitle">Track and manage every lead from all platforms</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="showAddLeadModal()">+ Add Lead</button>
+          <button class="btn btn-secondary" onclick="syncLeads()">&#8635; Sync Facebook</button>
+        </div>
+      </div>
+
+      <!-- Lead Stats -->
+      <div class="stats-grid">
+        <div class="stat-card accent">
+          <span class="stat-label">Total Leads</span>
+          <span class="stat-value" id="count-total">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">New</span>
+          <span class="stat-value" id="count-new">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Contacted</span>
+          <span class="stat-value" id="count-contacted">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Qualified</span>
+          <span class="stat-value" id="count-qualified">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Funded</span>
+          <span class="stat-value" id="count-funded">0</span>
+        </div>
+      </div>
+
+      <!-- Leads Table -->
+      <div class="card">
+        <div class="card-header">
+          <h2>All Leads</h2>
+          <div class="flex gap-1">
+            <select id="lead-status-filter" class="form-control" style="width:160px;padding:8px 12px;" onchange="loadLeadsPage()">
+              <option value="all">All Statuses</option>
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Qualified">Qualified</option>
+              <option value="Funded">Funded</option>
+            </select>
+          </div>
+        </div>
+        <div class="card-body" style="padding:0;">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Email</th>
+                  <th>Business</th>
+                  <th>Industry</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Received</th>
+                </tr>
+              </thead>
+              <tbody id="leads-table-body">
+                <tr><td colspan="8"><div class="loading-overlay"><span class="spinner"></span> Loading leads...</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Lead Modal -->
+  <div class="modal-overlay" id="add-lead-modal">
+    <div class="modal">
+      <h2>Add Lead Manually</h2>
+      <p class="description">Enter lead details below</p>
+      <form onsubmit="addLead(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="name" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" name="phone" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" class="form-control">
+        </div>
+        <div class="form-group">
+          <label>Business Name</label>
+          <input type="text" name="business_name" class="form-control">
+        </div>
+        <div class="form-group">
+          <label>Industry</label>
+          <input type="text" name="industry" class="form-control">
+        </div>
+        <div class="form-group">
+          <label>Funding Amount Needed</label>
+          <input type="text" name="funding_amount" class="form-control" placeholder="e.g. $50,000">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="hideAddLeadModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/js/main.js"></script>
+  <script>startAutoRefresh(loadLeadsPage);</script>
+</body>
+</html>
